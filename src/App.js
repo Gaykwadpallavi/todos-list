@@ -49,15 +49,21 @@ function App() {
   return (
     <>
     <Router>
-   <Header title="My To Do List" searchBar={true}/>
-   
+   <Header title="Doozie" searchBar={true}/>
           <Routes>
       <Route path="/" element={
-    <>
-      <AddTodo addTodo={addTodo} />
-      <Todos todos={todos} onDelete={onDelete} />
-    </>
-  } />
+  <div className="container my-4">
+    <div className="row">
+      <div className="col-md-5">
+        <AddTodo addTodo={addTodo} />
+      </div>
+      <div className="col-md-7">
+        <Todos todos={todos} onDelete={onDelete} />
+      </div>
+    </div>
+  </div>
+} />
+
 
   <Route path="/about" element={<About />} />
 </Routes>

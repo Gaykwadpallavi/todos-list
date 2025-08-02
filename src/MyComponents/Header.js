@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
-export default function Header({ title = "My ToDo List", searchBar = true }) {
+export default function Header({ title = "Doozie", searchBar = true }) {
   return (
     <nav className="navbar navbar-expand-lg bg-light shadow-sm py-3 px-4">
       <div className="container-fluid">
