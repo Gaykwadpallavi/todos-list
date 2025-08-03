@@ -19,7 +19,7 @@ const Todos = (props) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
             >
-              <TodoItem todo={todo} onDelete={props.onDelete} />
+              <TodoItem todo={todo} onDelete={props.onDelete} onUpdate={props.onUpdate} />
             </motion.div>
           ))}
         </div>

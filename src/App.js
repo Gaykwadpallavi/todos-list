@@ -21,9 +21,21 @@ function App() {
     initTodo = JSON.parse(localStorage.getItem("todos"))
   }
 
+  const updateTodo = (updatedTodo, updatedTitle, updatedDesc) => {
+  console.log("Todo", updatedTodo);
+  console.log("Title", updatedTitle);
+  console.log("Desc", updatedDesc);
+
+  setTodos((prevTodos) =>
+    prevTodos.map((todo) =>
+      todo.sno === updatedTodo.sno
+        ? { ...todo, title: updatedTitle, desc: updatedDesc }
+        : todo
+    )
+  );
+};
 
   const onDelete = (todo)=>{
-    console.log("I am On delete of", todo);
     setTodos(todos.filter((e)=>{
       return e!== todo;
     }));
@@ -58,7 +70,7 @@ function App() {
         <AddTodo addTodo={addTodo} />
       </div>
       <div className="col-md-7">
-        <Todos todos={todos} onDelete={onDelete} />
+        <Todos todos={todos} onDelete={onDelete} onUpdate={updateTodo} />
       </div>
     </div>
   </div>
