@@ -1,14 +1,21 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Trash2, PencilLine, Save, X } from 'lucide-react';
+import '../ModernModal.css';
 
 const AddTodo = (props) => {
   const [title, setTitle] = useState('');
   const [desc, setDesc] = useState('');
+  const [showModal, setShowModal] = useState(false);
+
+  const openModal = (editable = false) => {
+    setShowModal(true);
+  };
 
   const submit = (e) => {
     e.preventDefault();
     if (!title || !desc) {
-      alert('Title or description cannot be blank');
+      openModal(false)
     } else {
       props.addTodo(title, desc);
       setTitle('');
@@ -17,6 +24,7 @@ const AddTodo = (props) => {
   };
 
   return (
+    <>
     <motion.div
       className="card shadow-lg p-4"
       style={{ borderRadius: '1rem' }}
@@ -63,6 +71,48 @@ const AddTodo = (props) => {
         </motion.button>
       </form>
     </motion.div>
+
+    {/* Modern Modal */}
+      <AnimatePresence>
+       {showModal && (
+          <motion.div
+            className="custom-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowModal(false)}
+          >
+            <motion.div
+              className="custom-modal-content"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 200 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="modal-header d-flex justify-content-between align-items-center">
+                <h5>Oop's Something Went wrong.</h5>
+                <button className="btn btn-sm btn-light" onClick={() => setShowModal(false)}>
+                  <X />
+                </button>
+              </div>
+
+              <div className="modal-body">
+                <p>Title or description cannot be blank.</p>
+              </div>
+
+              <div className="modal-footer d-flex justify-content-end gap-2 mt-3">
+                <button className="btn btn-secondary" onClick={() => setShowModal(false)}>
+                  Close
+                </button>
+
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+</>
   );
 };
 

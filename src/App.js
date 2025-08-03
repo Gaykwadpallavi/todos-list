@@ -58,7 +58,7 @@ function App() {
   return (
     <>
     <Router>
-   <Header title="Doozie" searchBar={true}/>
+   <Header title="Doozie" searchBar={false}/>
           <Routes>
       <Route path="/" element={
   <div className="container my-4">
