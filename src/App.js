@@ -22,17 +22,14 @@ function App() {
   }
 
   const updateTodo = (updatedTodo, updatedTitle, updatedDesc) => {
-  console.log("Todo", updatedTodo);
-  console.log("Title", updatedTitle);
-  console.log("Desc", updatedDesc);
-
   setTodos((prevTodos) =>
-    prevTodos.map((todo) =>
-      todo.sno === updatedTodo.sno
-        ? { ...todo, title: updatedTitle, desc: updatedDesc }
-        : todo
+    prevTodos.map((todos) =>
+      todos.sno === updatedTodo
+        ? { ...todos, title: updatedTitle, desc: updatedDesc }
+        : todos
     )
   );
+  localStorage.setItem("todos", JSON.stringify(todos));
 };
 
   const onDelete = (todo)=>{
